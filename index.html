@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Интерактивная галерея иллюстраций. Добавляйте изображения, выбирайте категории и отмечайте избранное.">
+    <meta name="keywords" content="галерея, иллюстрации, природа, космос">
+    <meta property="og:title" content="Галерея артефактов">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Коллекция иллюстраций с фильтрами и избранным">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="./images/icon.png">
+    <title>Галерея артефактов</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Галерея артефактов</h1>
+        <button id="theme" aria-pressed="false">Тёмная тема</button>
+    </header>
+
+    <main>
+        <form class="add-form" novalidate>
+            <label>Название
+                <input id="artifact-title" placeholder="Например, Байкал" maxlength="60" required>
+            </label>
+            <label>Категория
+                <input id="artifact-category" list="categories" placeholder="Природа" maxlength="30" required>
+            </label>
+            <datalist id="categories"></datalist>
+            <label>URL изображения
+                <input id="artifact-image" type="url" placeholder="https://example.org/photo.jpg" required>
+            </label>
+            <button class="primary" id="add-btn">Добавить артефакт</button>
+            <p id="banner" role="alert" hidden></p>
+        </form>
+
+        <section aria-labelledby="heading">
+            <div class="toolbar">
+                <h2 id="heading">Коллекция <span id="count" aria-live="polite"></span></h2>
+                <input id="search" type="search" aria-label="Поиск по категории" placeholder="Поиск по категории">
+            </div>
+            <div id="tabs" role="group" aria-label="Фильтры коллекции"></div>
+            <div id="gallery"></div>
+            <p id="empty" hidden></p>
+        </section>
+    </main>
+
+    <dialog aria-labelledby="name">
+        <button id="close" aria-label="Закрыть">×</button>
+        <div id="preview"></div>
+        <h2 id="name">Об артефакте</h2>
+        <p id="info"></p>
+    </dialog>
+</body>
+</html>
