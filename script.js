@@ -79,10 +79,10 @@ function updateTabs() {
     filterCards();
 }
 
-function createCover(title, url, illustration) {
+function createCover(title, url, photo) {
     const image = create('img');
     image.classList.add('cover');
-    image.alt = title;
+    image.alt = photo ? photo.alt : title;
     image.referrerPolicy = 'no-referrer';
     image.addEventListener('error', () => {
         const fallback = create('div', 'Изображение недоступно');
@@ -90,11 +90,19 @@ function createCover(title, url, illustration) {
         image.replaceWith(fallback);
     });
     image.loading = 'lazy';
-    image.src = url || './images/' + illustration + '.webp';
+    image.src = url || './images/' + photo.file;
     return image;
 }
 
-function addCard(title, category, url, illustration) {
+function photoLink(photo, text) {
+    const link = create('a', text);
+    link.href = photo.source;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+}
+
+function addCard(title, category, url, photo) {
     const card = create('article');
     card.classList.add('card');
     card.dataset.category = category;
@@ -102,6 +110,12 @@ function addCard(title, category, url, illustration) {
 
     const label = create('p', category);
     label.classList.add('category');
+    if (photo) {
+        const source = photoLink(photo, 'Источник ↗');
+        source.setAttribute('aria-label', 'Источник фото «' + title + '» в новой вкладке');
+        label.append(source);
+    }
+
     const actions = create('div');
     actions.classList.add('actions');
     const star = create('button', '☆ В избранное');
@@ -110,15 +124,19 @@ function addCard(title, category, url, illustration) {
     const remove = create('button', 'Удалить');
 
     function showDetails() {
-        find('#preview').replaceChildren(createCover(title, url, illustration));
+        find('#preview').replaceChildren(createCover(title, url, photo));
         find('#name').textContent = title;
         const status = card.classList.contains('favorite') ? 'В избранном' : 'В коллекции';
-        find('#info').textContent = category + ' · ' + status + ' · ' + (url ? 'По ссылке' : 'Иллюстрация WebP');
+        find('#info').textContent = category + ' · ' + status + ' · ' + (photo ? 'Фото WebP' : 'По ссылке');
+        const credit = find('#credit');
+        credit.hidden = !photo;
+        credit.replaceChildren();
+        if (photo) credit.append('Фото — ', photoLink(photo, photo.author + ' ↗'));
         dialog.showModal();
     }
 
     card.addEventListener('click', event => {
-        if (!event.target.closest('button')) showDetails();
+        if (!event.target.closest('button, a')) showDetails();
     });
     card.addEventListener('keydown', event => {
         if (event.target === card && event.key === 'Enter') showDetails();
@@ -144,7 +162,7 @@ function addCard(title, category, url, illustration) {
     });
 
     actions.append(star, remove);
-    card.append(createCover(title, url, illustration), label, create('h3', title), actions);
+    card.append(createCover(title, url, photo), label, create('h3', title), actions);
     gallery.prepend(card);
 }
 
@@ -193,7 +211,22 @@ find('#theme').addEventListener('click', event => {
     event.currentTarget.setAttribute('aria-pressed', String(dark));
 });
 
-addCard('Тихий лес', 'Природа', '', 'forest');
-addCard('Дальняя орбита', 'Космос', '', 'orbit');
-addCard('Закат в горах', 'Природа', '', 'sunset');
+addCard('Тихий лес', 'Природа', '', {
+    file: 'forest.webp',
+    alt: 'Туман над хвойным лесом в горах Трансильвании',
+    author: 'PxHere',
+    source: 'https://pxhere.com/ru/photo/851612'
+});
+addCard('Дальняя орбита', 'Космос', '', {
+    file: 'orbit.webp',
+    alt: 'Горизонт Земли и облака над океаном, вид с МКС',
+    author: 'NASA / Jeff Williams',
+    source: 'https://commons.wikimedia.org/wiki/File:ISS-47_Islands_In_The_Sky,_Indonesia.jpg'
+});
+addCard('Закат в горах', 'Природа', '', {
+    file: 'sunset.webp',
+    alt: 'Багровые облака над горными хребтами Шотландии на закате',
+    author: 'PxHere',
+    source: 'https://pxhere.com/ru/photo/457397'
+});
 updateTabs();
