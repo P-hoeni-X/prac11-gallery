@@ -221,7 +221,7 @@ addCard('Дальняя орбита', 'Космос', '', {
     file: 'orbit.webp',
     alt: 'Горизонт Земли и облака над океаном, вид с МКС',
     author: 'NASA / Jeff Williams',
-    source: 'https://commons.wikimedia.org/wiki/File:ISS-47_Islands_In_The_Sky,_Indonesia.jpg'
+    source: 'https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS047&roll=E&frame=25377'
 });
 addCard('Закат в горах', 'Природа', '', {
     file: 'sunset.webp',

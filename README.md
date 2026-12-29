@@ -16,7 +16,7 @@
 | Карточка | Запрос в Яндекс Картинках | Источник фотографии |
 | --- | --- | --- |
 | Закат в горах | [закат в горах](https://yandex.ru/images/search?text=закат+в+горах) | [PxHere, Бен-Веню, Шотландия](https://pxhere.com/ru/photo/457397) · CC0 |
-| Дальняя орбита | [Земля из космоса](https://yandex.ru/images/search?text=Земля+из+космоса) | [NASA / Jeff Williams, Islands in the Sky](https://commons.wikimedia.org/wiki/File:ISS-47_Islands_In_The_Sky,_Indonesia.jpg) · общественное достояние |
+| Дальняя орбита | [Земля из космоса](https://yandex.ru/images/search?text=Земля+из+космоса) | [NASA / Jeff Williams, кадр ISS047-E-25377](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS047&roll=E&frame=25377) · общественное достояние |
 | Тихий лес | [лес](https://yandex.ru/images/search?text=лес) | [PxHere, Трансильвания, Румыния](https://pxhere.com/ru/photo/851612) · CC0 |
 
 Для значка вкладки использован фрагмент фотографии «Закат в горах».
